@@ -2,3 +2,8 @@
   "code": "https://github.com/manimaran17/link-shortener",
   "example": "https://example.com/"
 }
+{
+  "code": "https://github.com/manimaran17/link-shortener",
+  "example": "https://example.com/",
+  "my-link": "https://example.com/a/very/long/address"
+}
