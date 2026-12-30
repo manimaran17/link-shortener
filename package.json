@@ -1,0 +1,13 @@
+{
+  "name": "link-shortener",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A small self-hosted link shortener with click counts",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/index.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch src/index.js",
+    "test": "node --disable-warning=ExperimentalWarning --test"
+  }
+}

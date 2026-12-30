@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Short links</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Short links</h1>
+    <p class="intro">New links are added by the site owner on GitHub and go live a minute or two later.</p>
+    <a class="button" href="https://github.com/manimaran17/link-shortener/edit/main/docs/links.json">Add or edit links</a>
+
+    <section aria-labelledby="list-title">
+      <h2 id="list-title">All links</h2>
+      <p id="status" class="hint" role="status">Loading…</p>
+      <ul id="links"></ul>
+    </section>
+  </main>
+
+  <template id="row">
+    <li>
+      <div class="link">
+        <a class="short" target="_blank" rel="noopener"></a>
+        <span class="long"></span>
+      </div>
+      <div class="actions"><button class="copy" type="button">Copy</button></div>
+    </li>
+  </template>
+</body>
+</html>

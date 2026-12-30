@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Link shortener</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Shorten a link</h1>
+
+    <form id="form" novalidate>
+      <label for="url">Long link</label>
+      <input id="url" name="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off"
+        spellcheck="false" placeholder="https://example.com/a/very/long/address" aria-describedby="error">
+
+      <label for="code">Custom ending <span class="hint">(optional)</span></label>
+      <div class="row">
+        <div class="code-field">
+          <span id="prefix" aria-hidden="true"></span>
+          <input id="code" name="code" type="text" maxlength="32" autocomplete="off" autocapitalize="off"
+            spellcheck="false" placeholder="my-link" aria-describedby="error">
+        </div>
+        <button class="primary" type="submit">Shorten</button>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+    </form>
+
+    <section aria-labelledby="list-title">
+      <h2 id="list-title">Your links</h2>
+      <p id="status" class="hint" role="status">Loading…</p>
+      <ul id="links"></ul>
+    </section>
+  </main>
+
+  <template id="row">
+    <li>
+      <div class="link">
+        <a class="short" target="_blank" rel="noopener"></a>
+        <span class="long"></span>
+      </div>
+      <span class="clicks"></span>
+      <div class="actions">
+        <button class="copy" type="button">Copy</button>
+        <button class="delete" type="button">Delete</button>
+      </div>
+    </li>
+  </template>
+</body>
+</html>
