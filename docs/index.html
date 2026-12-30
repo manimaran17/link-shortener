@@ -4,20 +4,42 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>Short links</title>
+  <meta name="description" content="Paste a long URL and get a short one. Free, with no sign-up.">
+  <title>URL shortener</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
   <main>
-    <h1>Short links</h1>
-    <p class="intro">New links are added by the site owner on GitHub and go live a minute or two later.</p>
-    <a class="button" href="https://github.com/manimaran17/link-shortener/edit/main/docs/links.json">Add or edit links</a>
+    <h1>Shorten a long URL</h1>
 
-    <section aria-labelledby="list-title">
-      <h2 id="list-title">All links</h2>
-      <p id="status" class="hint" role="status">Loading…</p>
+    <form id="form" novalidate>
+      <label for="url">Long URL</label>
+      <div class="row">
+        <input id="url" name="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off"
+          spellcheck="false" placeholder="https://example.com/a/very/long/address" aria-describedby="error note">
+        <button class="primary" type="submit">Generate</button>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+    </form>
+
+    <section id="result" class="result" aria-live="polite" hidden>
+      <p class="hint">Your short URL</p>
+      <div class="row">
+        <a id="short" target="_blank" rel="noopener"></a>
+        <button id="copy" class="copy" type="button">Copy</button>
+      </div>
+    </section>
+
+    <p id="note" class="hint note">Short URLs are made by <a href="https://is.gd/" target="_blank" rel="noopener">is.gd</a>,
+      which receives the long URL you enter. Don’t shorten private links.</p>
+
+    <section id="history" aria-labelledby="history-title" hidden>
+      <div class="history-head">
+        <h2 id="history-title">Made on this device</h2>
+        <button id="clear" type="button">Clear list</button>
+      </div>
       <ul id="links"></ul>
     </section>
   </main>
@@ -28,7 +50,7 @@
         <a class="short" target="_blank" rel="noopener"></a>
         <span class="long"></span>
       </div>
-      <div class="actions"><button class="copy" type="button">Copy</button></div>
+      <button class="copy" type="button">Copy</button>
     </li>
   </template>
 </body>

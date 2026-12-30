@@ -5,21 +5,23 @@ This repository has two versions:
 - **GitHub Pages version** (`docs/`): live at https://manimaran17.github.io/link-shortener/
 - **Full app** (`src/`, `public/`): adds a form and click counts, but needs a server
 
-## Adding links to the GitHub Pages version
+## GitHub Pages version
 
-1. Open [`docs/links.json`](https://github.com/manimaran17/link-shortener/edit/main/docs/links.json).
-2. Add a line with the short ending and the full link. Every line except the last ends with a comma:
+Visitors paste a long URL, choose **Generate** and get a short URL. GitHub Pages
+can't save links, so the free service [is.gd](https://is.gd/) makes and stores
+them. It receives every long URL entered. Each visitor's recent links are listed
+only in their own browser.
 
-       {
-         "example": "https://example.com/",
-         "my-link": "https://example.com/a/very/long/address"
-       }
+### Your own fixed links
 
-3. Choose **Commit changes**. After a minute or two,
-   `manimaran17.github.io/link-shortener/my-link` works.
+Lines in [`docs/links.json`](https://github.com/manimaran17/link-shortener/edit/main/docs/links.json)
+also work as `manimaran17.github.io/link-shortener/<ending>`. The file is public.
+Add new lines inside the existing `{ }`; every line except the last ends with a comma:
 
-Endings can use letters, numbers, hyphens and underscores, and capitals matter.
-This list is public, so don't add private links.
+    {
+      "example": "https://example.com/",
+      "my-link": "https://example.com/a/very/long/address"
+    }
 
 ## Full app
 

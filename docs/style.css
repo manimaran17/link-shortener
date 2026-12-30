@@ -106,16 +106,14 @@ li {
 }
 
 /* GitHub Pages version */
-.intro { margin: -0.75rem 0 1.5rem; color: var(--muted); }
-.button {
-  display: inline-flex;
-  align-items: center;
-  min-height: 3rem;
-  padding: 0 1.4rem;
-  border-radius: 8px;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-weight: 600;
-  text-decoration: none;
-}
+[hidden] { display: none !important; }
+#url { margin-bottom: 0; }
+.result { padding: 1rem 1.1rem; border: 1px solid var(--accent); border-radius: 8px; background: var(--surface); }
+.result p { margin: 0 0 0.25rem; }
+.result .row { flex-direction: row; align-items: center; justify-content: space-between; }
+.result a { font-size: clamp(1.05rem, 4.8vw, 1.35rem); font-weight: 600; overflow-wrap: anywhere; }
+.note { margin: 1rem 0 0; font-size: 0.9rem; }
+.history-head { display: flex; align-items: center; justify-content: space-between; margin: 3rem 0 0.75rem; }
+.history-head h2 { margin: 0; }
 li { grid-template-columns: minmax(0, 1fr) auto; }
+li .link { grid-column: auto; }
