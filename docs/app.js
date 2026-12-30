@@ -23,13 +23,28 @@ function saveHistory(next) {
   drawHistory();
 }
 
+// For browsers that block the clipboard API, such as those built into other apps.
+function copyFallback(text) {
+  const field = document.createElement('textarea');
+  field.value = text;
+  field.readOnly = true;
+  field.style.cssText = 'position:fixed;top:0;opacity:0';
+  document.body.append(field);
+  field.select();
+  const copied = document.execCommand('copy');
+  field.remove();
+  return copied;
+}
+
 async function copy(button, text) {
+  let copied = true;
   try {
     await navigator.clipboard.writeText(text);
-    button.textContent = 'Copied';
   } catch {
-    button.textContent = 'Can’t copy';
+    copied = copyFallback(text);
+    button.focus();
   }
+  button.textContent = copied ? 'Copied' : 'Can’t copy';
   setTimeout(() => { button.textContent = 'Copy'; }, 1500);
 }
 
